@@ -25,6 +25,14 @@ SRC = ROOT / "src" / "pages"
 DIST = ROOT / "dist"
 SITE = "https://zkg.ua"
 EXPLICIT = "--explicit" in sys.argv
+# --base=/zkg/ : URL path the site is served from (GitHub Pages project sites live
+# under /<repo>/). Only the 404 page needs it: it is served for any missing path, so
+# its links cannot be relative.
+BASE = next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--base=")), "/")
+BASE = "/" + BASE.strip("/") + "/" if BASE.strip("/") else "/"
+# --preview : staging copy (e.g. GitHub Pages) — keep it out of search engines so it
+# does not compete with zkg.ua.
+PREVIEW = "--preview" in sys.argv
 
 # Pages rebuilt in the redesign (original URL paths are preserved for SEO).
 INTERNAL = {
@@ -273,7 +281,7 @@ def icon(name, cls="ico"):
 # ---------------------------------------------------------------------------
 def rel_prefix(slug):
     if slug == "404.html":
-        return "/"  # served for arbitrary paths — use root-absolute links
+        return BASE  # served for arbitrary paths — use root-absolute links
     depth = slug.count("/")
     return "../" * depth if depth else "./"
 
@@ -655,9 +663,9 @@ def render(meta, body):
     if "{{cta}}" in body:
         body = body.replace("{{cta}}", cta_section(meta, **meta.get("cta", {})))
     body = re.sub(r"\{\{form:([a-z0-9\-]+)\}\}", lambda m: lead_form(m.group(1), subject="Заявка — " + meta["title"]), body)
-    robots = '<meta name="robots" content="noindex">' if meta.get("noindex") else ""
+    robots = '<meta name="robots" content="noindex">' if meta.get("noindex") or PREVIEW else ""
     html = f'''<!DOCTYPE html>
-<html lang="uk" class="no-js" data-root="{rel_prefix(slug) if slug != '404.html' else '/'}" data-explicit="{str(EXPLICIT).lower()}">
+<html lang="uk" class="no-js" data-root="{rel_prefix(slug)}" data-explicit="{str(EXPLICIT).lower()}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -744,7 +752,11 @@ def build():
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(html, encoding="utf-8")
         count += 1
-    (DIST / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n", encoding="utf-8")
+    if PREVIEW:
+        (DIST / "robots.txt").write_text("User-agent: *\nDisallow: /\n", encoding="utf-8")
+    else:
+        (DIST / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n", encoding="utf-8")
+    (DIST / ".nojekyll").write_text("", encoding="utf-8")
     urls = "".join(f"<url><loc>{SITE}/{p}</loc></url>" for p in INTERNAL)
     (DIST / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>', encoding="utf-8")
     print(f"Built {count} pages -> {DIST}{' (explicit index links)' if EXPLICIT else ''}")

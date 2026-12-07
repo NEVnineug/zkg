@@ -1,0 +1,47 @@
+# Builds the site with build.py and publishes it to GitHub Pages on every push.
+# One-time setting: Settings → Pages → Build and deployment → Source: "GitHub Actions".
+name: Deploy site to GitHub Pages
+
+on:
+  push:
+    branches: ["claude/zen-noether-3aukh8", "main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Configure Pages
+        id: pages
+        uses: actions/configure-pages@v5
+
+      # base_path is "/zkg" for https://<user>.github.io/zkg/ (empty for a custom domain).
+      # --preview adds noindex so this copy does not compete with zkg.ua in search.
+      - name: Build
+        run: python3 build.py --base="${{ steps.pages.outputs.base_path }}/" --preview
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4

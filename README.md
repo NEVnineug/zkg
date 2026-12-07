@@ -30,6 +30,16 @@ python3 build.py --explicit   # посилання ведуть на …/index.h
 python3 -m http.server 8765 -d dist
 ```
 
+## Перегляд на GitHub Pages
+
+Сайт автоматично збирається і публікується на GitHub Pages після кожного push (файл `.github/workflows/pages.yml`).
+
+- Адреса: https://nevnineug.github.io/zkg/
+- Одноразове налаштування: **Settings → Pages → Build and deployment → Source → GitHub Actions**.
+- Стан збірки: вкладка **Actions** → «Deploy site to GitHub Pages». Повторний запуск: кнопка **Run workflow**.
+
+Копія на GitHub Pages збирається з `--preview`: усі сторінки мають `noindex`, а robots.txt забороняє індексацію, щоб копія не конкурувала з zkg.ua у пошуку. Параметр `--base=/zkg/` потрібен сторінці 404: вона відкривається за будь-якою неіснуючою адресою, тому її посилання не можуть бути відносними.
+
 ## Сторінки
 
 Адреси (slug) такі самі, як в оригіналі, тож SEO-позиції зберігаються:
