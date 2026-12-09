@@ -131,24 +131,130 @@
 <main id="main" tabindex="-1">
 
 
-<section class="hero hero--navy" aria-labelledby="page-title" style="min-height:62vh;display:grid;align-items:center">
-  <svg class="motif motif--hero" aria-hidden="true" viewBox="-1 -1 102 102"><use href="#mark-outline"/></svg>
-  <div class="container">
-    <div style="max-width:760px">
+<style>
+.zk404{min-height:auto}
+.zk404__grid{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(2rem,4vw,4.5rem);align-items:center}
+.zk404 .hero__title{font-size:clamp(2.2rem,1.4rem + 3vw,4rem)}
+.zk404__label{margin:2.25rem 0 .85rem;font-size:var(--fs-xs);font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted-on-dark)}
+.zk404__phones{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;margin-top:1.75rem;list-style:none;padding:0;color:var(--muted-on-dark);font-size:var(--fs-sm)}
+.zk404__phones li{display:flex;align-items:center;gap:.5rem}
+.zk404__phones .ico{width:18px;height:18px;color:var(--brand-on-dark)}
+.zk404__phones a{color:#fff;font-weight:700;text-decoration:none;white-space:nowrap}
+.zk404__phones a:hover{color:var(--brand-on-dark)}
+.zk404__art{position:relative;margin:0;justify-self:center;width:100%;max-width:500px}
+.zk404__art svg{display:block;width:100%;height:auto;overflow:visible}
+.zk404__stamp{transform-box:fill-box;transform-origin:center;animation:zk404Stamp .55s cubic-bezier(.3,1.6,.5,1) .9s both}
+.zk404__lens{animation:zk404Lens 9s ease-in-out infinite}
+.zk404__mark{animation:zk404Blink 2.4s ease-in-out infinite}
+.zk404__pen{stroke-dasharray:150;stroke-dashoffset:0;animation:zk404Sign 1.4s ease-out .3s both}
+@keyframes zk404Stamp{0%{opacity:0;transform:scale(1.6) rotate(-14deg)}70%{opacity:1}100%{opacity:1;transform:scale(1) rotate(-14deg)}}
+@keyframes zk404Lens{0%,100%{transform:translate(0,0)}40%{transform:translate(-86px,66px)}70%{transform:translate(-150px,-70px)}}
+@keyframes zk404Blink{0%,100%{opacity:1}50%{opacity:.4}}
+@keyframes zk404Sign{from{stroke-dashoffset:150}to{stroke-dashoffset:0}}
+@media (max-width:960px){
+  .zk404__grid{grid-template-columns:1fr}
+  .zk404__art{order:-1;max-width:420px}
+}
+@media (max-width:520px){
+  .zk404__art{max-width:300px}
+  .zk404 .btn-row .btn{flex:1 1 100%}
+}
+@media (prefers-reduced-motion:reduce){
+  .zk404 *{animation:none!important}
+}
+</style>
+<section class="hero hero--navy zk404" aria-labelledby="page-title">
+  <div class="container zk404__grid">
+    <div>
       <p class="eyebrow">Помилка 404</p>
-      <h1 class="hero__title mt-1" id="page-title">Такої сторінки <em>немає</em></h1>
-      <p class="lead">Можливо, адресу змінено або в посиланні помилка. Скористайтеся пошуком або перейдіть до основних розділів.</p>
+      <h1 class="hero__title mt-1" id="page-title">Справа №&nbsp;404: сторінку <em>не знайдено</em></h1>
+      <p class="lead">Ми перевірили всі розділи й реєстри сайту — за цією адресою документа немає. Можливо, посилання застаріло або в ньому помилка. Пропонуємо досудове врегулювання: пошук або один із розділів нижче.</p>
       <div class="btn-row">
         <a class="btn" href="/">На головну<svg class="ico ico--arrow" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
         <button class="btn btn--ghost-dark" type="button" data-search-open><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-search"/></svg>Пошук по сайту</button>
       </div>
-      <ul class="tags mt-3 tags--dark">
-        <li><a href="/yurydychni-posluhy-praktyky/">Юридичні послуги</a></li>
+      <p class="zk404__label">Основні розділи</p>
+      <ul class="tags tags--dark" aria-label="Основні розділи сайту">
+        <li><a href="/yurydychni-posluhy-praktyky/">Юридичні послуги для бізнесу</a></li>
+        <li><a href="/yurydychni-posluhy-praktyky-2/">Адвокатське бюро</a></li>
+        <li><a href="/posluhy-advokata/">Послуги адвоката</a></li>
         <li><a href="/buhhalterski-posluhy/">Бухгалтерські послуги</a></li>
-        <li><a href="/prof-treninhy/">Курси Академії</a></li>
+        <li><a href="/prof-treninhy/">Академія бухгалтера</a></li>
+        <li><a href="/pro-nas/">Про холдинг</a></li>
         <li><a href="/kontakty/">Контакти</a></li>
       </ul>
+      <ul class="zk404__phones">
+        <li><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-phone"/></svg><span>Львів</span> <a href="tel:+380322444004">+38 (032) 244-40-04</a></li>
+        <li><svg class="ico" aria-hidden="true" focusable="false"><use href="#i-phone"/></svg><span>Київ</span> <a href="tel:+380443336044">+38 (044) 333-60-44</a></li>
+      </ul>
     </div>
+
+    <figure class="zk404__art" aria-hidden="true">
+      <svg viewBox="0 0 500 470" focusable="false">
+        <defs>
+          <path id="zk404Ring" d="M0 -46a46 46 0 1 1 0 92a46 46 0 1 1 0-92"/>
+        </defs>
+        <!-- case folder -->
+        <path d="M40 8h124l18 24h258a14 14 0 0 1 14 14v378a14 14 0 0 1-14 14H40a14 14 0 0 1-14-14V22a14 14 0 0 1 14-14z" fill="#16325a"/>
+        <path d="M26 128h428v296a14 14 0 0 1-14 14H40a14 14 0 0 1-14-14z" fill="#0b2548" stroke="#2a4a78" stroke-width="1"/>
+        <text x="46" y="27" fill="#aab4c3" font-family="Manrope, Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="1.5">СПРАВА № 404</text>
+
+        <!-- document sheet -->
+        <g transform="rotate(-4 250 260)">
+          <rect x="88" y="44" width="320" height="400" rx="6" fill="#fff"/>
+          <rect x="88" y="44" width="320" height="6" rx="3" fill="#da1c5c"/>
+          <!-- mini logo -->
+          <g transform="translate(112 72)">
+            <rect width="24" height="24" fill="#da1c5c"/>
+            <path d="M8 0h16v16z" fill="#a5a7a7"/>
+            <rect x="6" y="8" width="10" height="10" fill="#fff"/>
+          </g>
+          <text x="146" y="82" fill="#5b6170" font-family="Manrope, Arial, sans-serif" font-size="9.5" font-weight="700" letter-spacing="1.2">ЗАХІДНА КОНСАЛТИНГОВА ГРУПА</text>
+          <text x="146" y="96" fill="#5b6170" font-family="Manrope, Arial, sans-serif" font-size="9.5">м. Львів · м. Київ</text>
+          <text x="112" y="136" fill="#021938" font-family="Manrope, Arial, sans-serif" font-size="21" font-weight="800" letter-spacing="-.3">Акт перевірки № 404</text>
+          <g fill="#ecedee"><rect x="112" y="150" width="250" height="7" rx="3.5"/><rect x="112" y="164" width="210" height="7" rx="3.5"/></g>
+          <!-- checklist -->
+          <g font-family="Manrope, Arial, sans-serif" font-size="13" fill="#14181f">
+            <path d="M112 196H384M112 228H384M112 260H384M112 292H384M112 324H384" stroke="#e4e2de"/>
+            <text x="112" y="217">Юридичні послуги</text>
+            <text x="112" y="249">Бухгалтерія та податки</text>
+            <text x="112" y="281">Академія бухгалтера</text>
+            <text x="112" y="313" font-weight="800" fill="#c2185b">Запитана сторінка</text>
+          </g>
+          <g fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M362 211l5 5 10-11M362 243l5 5 10-11M362 275l5 5 10-11" stroke="#0b2548"/>
+            <path class="zk404__mark" d="M363 303l12 12M375 303l-12 12" stroke="#da1c5c"/>
+          </g>
+          <g fill="#ecedee"><rect x="112" y="344" width="230" height="7" rx="3.5"/><rect x="112" y="358" width="180" height="7" rx="3.5"/></g>
+          <!-- signature -->
+          <text x="112" y="410" fill="#5b6170" font-family="Manrope, Arial, sans-serif" font-size="10">Підпис</text>
+          <path d="M112 416H232" stroke="#cfccc6"/>
+          <path class="zk404__pen" d="M150 410c6-18 12-20 12-8s-4 12 4 0 10-10 10 0 8-8 14-4 6 6 16-2" fill="none" stroke="#16325a" stroke-width="1.8" stroke-linecap="round"/>
+        </g>
+
+        <!-- stamp -->
+        <g transform="translate(330 382)">
+          <g class="zk404__stamp" fill="#da1c5c" font-family="Manrope, Arial, sans-serif" opacity=".92">
+            <circle r="56" fill="none" stroke="#da1c5c" stroke-width="3"/>
+            <circle r="38" fill="none" stroke="#da1c5c" stroke-width="1.5"/>
+            <text font-size="8.6" font-weight="800" letter-spacing="1.6"><textPath href="#zk404Ring">ЗАХІДНА КОНСАЛТИНГОВА ГРУПА ★ ЗКГ ★</textPath></text>
+            <text y="-6" text-anchor="middle" font-size="11" font-weight="800" letter-spacing=".5">НЕ</text>
+            <text y="8" text-anchor="middle" font-size="11" font-weight="800" letter-spacing=".5">ЗНАЙДЕНО</text>
+            <text y="26" text-anchor="middle" font-size="14" font-weight="800">404</text>
+          </g>
+        </g>
+
+        <!-- magnifier -->
+        <g class="zk404__lens">
+          <g transform="translate(452 236) rotate(-20)">
+            <circle r="34" fill="#fff" fill-opacity=".08" stroke="#ff6b98" stroke-width="7"/>
+            <circle r="34" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1.5"/>
+            <path d="M-14 -16a22 22 0 0 1 22 -6" stroke="#fff" stroke-opacity=".75" stroke-width="3" stroke-linecap="round" fill="none"/>
+            <rect x="-7" y="38" width="14" height="52" rx="6" fill="#16325a" stroke="#ff6b98" stroke-width="2"/>
+          </g>
+        </g>
+      </svg>
+    </figure>
   </div>
 </section>
 
